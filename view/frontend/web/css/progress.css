@@ -1,0 +1,30 @@
+.priyanshu-freeshipping-progress {
+    margin: 0 0 20px;
+    padding: 14px 16px;
+    border: 1px solid #e3e3e3;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.priyanshu-freeshipping-progress__message {
+    margin: 0 0 10px;
+    font-weight: 600;
+}
+
+.priyanshu-freeshipping-progress__track {
+    height: 10px;
+    border-radius: 999px;
+    background: #eee;
+    overflow: hidden;
+}
+
+.priyanshu-freeshipping-progress__bar {
+    height: 100%;
+    border-radius: 999px;
+    background: #1979c3;
+    transition: width 0.4s ease;
+}
+
+.priyanshu-freeshipping-progress.is-complete .priyanshu-freeshipping-progress__bar {
+    background: #2e8540;
+}

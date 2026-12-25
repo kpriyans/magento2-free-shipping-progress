@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="priyanshu" translate="label" sortOrder="900">
+            <label>Priyanshu</label>
+        </tab>
+        <section id="priyanshu_freeshippingprogress" translate="label" type="text"
+                 sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Free Shipping Progress</label>
+            <tab>priyanshu</tab>
+            <resource>Priyanshu_FreeShippingProgress::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="threshold" translate="label comment" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Free Shipping Threshold</label>
+                    <comment>Cart subtotal (in store currency) needed to unlock free shipping. Example: 999</comment>
+                    <validate>validate-number validate-zero-or-greater</validate>
+                </field>
+                <field id="progress_message" translate="label comment" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Progress Message</label>
+                    <comment>Use %1 for the remaining amount. Example: Add %1 more to get FREE shipping!</comment>
+                </field>
+                <field id="success_message" translate="label" type="text" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Success Message</label>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

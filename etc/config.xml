@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <priyanshu_freeshippingprogress>
+            <general>
+                <enabled>1</enabled>
+                <threshold>999</threshold>
+                <progress_message>Add %1 more to get FREE shipping!</progress_message>
+                <success_message>You have unlocked FREE shipping!</success_message>
+            </general>
+        </priyanshu_freeshippingprogress>
+    </default>
+</config>

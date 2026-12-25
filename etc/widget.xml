@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Widget:etc/widget.xsd">
+    <widget id="priyanshu_freeshipping_progress" class="Magento\Framework\View\Element\Template">
+        <label>Free Shipping Progress Bar</label>
+        <description>Shows how close the current cart is to the free-shipping threshold.</description>
+        <parameters>
+            <parameter name="template" xsi:type="select" required="true" visible="false">
+                <label>Template</label>
+                <options>
+                    <option name="default" value="Priyanshu_FreeShippingProgress::progress.phtml" selected="true">
+                        <label>Default</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="view_model" xsi:type="object" required="true" visible="false">
+                <label>View Model</label>
+                <value>Priyanshu\FreeShippingProgress\ViewModel\ProgressBar</value>
+            </parameter>
+        </parameters>
+    </widget>
+</widgets>

@@ -1,0 +1,25 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Priyanshu\FreeShippingProgress\ViewModel\ProgressBar $viewModel
+ */
+$viewModel = $block->getData('view_model');
+?>
+<?php if ($viewModel && $viewModel->isEnabled()): ?>
+    <?php $progress = $viewModel->getProgress(); ?>
+    <div class="priyanshu-freeshipping-progress<?= $progress->isThresholdReached() ? ' is-complete' : '' ?>"
+         role="status" aria-live="polite">
+        <p class="priyanshu-freeshipping-progress__message">
+            <?= $escaper->escapeHtml($viewModel->getMessage()) ?>
+        </p>
+        <div class="priyanshu-freeshipping-progress__track"
+             role="progressbar"
+             aria-valuemin="0"
+             aria-valuemax="100"
+             aria-valuenow="<?= $escaper->escapeHtmlAttr((string)round($progress->getPercent())) ?>">
+            <div class="priyanshu-freeshipping-progress__bar"
+                 style="width: <?= $escaper->escapeHtmlAttr((string)$progress->getPercent()) ?>%"></div>
+        </div>
+    </div>
+<?php endif; ?>

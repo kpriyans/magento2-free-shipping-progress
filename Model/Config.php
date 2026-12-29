@@ -1,17 +1,17 @@
 <?php
 declare(strict_types=1);
 
-namespace Priyanshu\FreeShippingProgress\Model;
+namespace MageKraft\FreeShippingProgress\Model;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
 
 class Config
 {
-    private const XML_PATH_ENABLED = 'priyanshu_freeshippingprogress/general/enabled';
-    private const XML_PATH_THRESHOLD = 'priyanshu_freeshippingprogress/general/threshold';
-    private const XML_PATH_PROGRESS_MESSAGE = 'priyanshu_freeshippingprogress/general/progress_message';
-    private const XML_PATH_SUCCESS_MESSAGE = 'priyanshu_freeshippingprogress/general/success_message';
+    private const XML_PATH_ENABLED = 'magekraft_freeshippingprogress/general/enabled';
+    private const XML_PATH_THRESHOLD = 'magekraft_freeshippingprogress/general/threshold';
+    private const XML_PATH_PROGRESS_MESSAGE = 'magekraft_freeshippingprogress/general/progress_message';
+    private const XML_PATH_SUCCESS_MESSAGE = 'magekraft_freeshippingprogress/general/success_message';
 
     public function __construct(
         private readonly ScopeConfigInterface $scopeConfig

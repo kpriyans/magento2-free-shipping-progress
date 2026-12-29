@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace Priyanshu\FreeShippingProgress\Model\Data;
+namespace MageKraft\FreeShippingProgress\Model\Data;
 
-use Priyanshu\FreeShippingProgress\Api\Data\ProgressInterface;
+use MageKraft\FreeShippingProgress\Api\Data\ProgressInterface;
 
 class Progress implements ProgressInterface
 {

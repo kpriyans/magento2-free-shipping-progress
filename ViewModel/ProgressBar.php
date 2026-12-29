@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 
-namespace Priyanshu\FreeShippingProgress\ViewModel;
+namespace MageKraft\FreeShippingProgress\ViewModel;
 
 use Magento\Checkout\Model\Session as CheckoutSession;
 use Magento\Framework\Phrase;
 use Magento\Framework\Pricing\PriceCurrencyInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
-use Priyanshu\FreeShippingProgress\Api\Data\ProgressInterface;
-use Priyanshu\FreeShippingProgress\Api\FreeShippingProgressInterface;
-use Priyanshu\FreeShippingProgress\Model\Config;
+use MageKraft\FreeShippingProgress\Api\Data\ProgressInterface;
+use MageKraft\FreeShippingProgress\Api\FreeShippingProgressInterface;
+use MageKraft\FreeShippingProgress\Model\Config;
 
 class ProgressBar implements ArgumentInterface
 {

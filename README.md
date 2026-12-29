@@ -4,7 +4,7 @@ A small, clean Magento 2 module that shows customers how close their cart is to
 free shipping — a progress bar with a message like
 *"Add ₹500.00 more to get FREE shipping!"* on the cart page.
 
-Built by [Priyanshu Kumar](https://github.com/kpriyans), Magento 2 / Adobe Commerce developer.
+Built by [MageKraft](https://github.com/kpriyans) — Magento 2 / Adobe Commerce modules.
 
 ## Features
 
@@ -38,9 +38,9 @@ Built by [Priyanshu Kumar](https://github.com/kpriyans), Magento 2 / Adobe Comme
 ### Manual (app/code)
 
 ```bash
-mkdir -p app/code/Priyanshu/FreeShippingProgress
+mkdir -p app/code/MageKraft/FreeShippingProgress
 # copy this repository's contents into that directory, then:
-bin/magento module:enable Priyanshu_FreeShippingProgress
+bin/magento module:enable MageKraft_FreeShippingProgress
 bin/magento setup:upgrade
 bin/magento cache:flush
 ```
@@ -48,15 +48,15 @@ bin/magento cache:flush
 ### Composer (once published to Packagist)
 
 ```bash
-composer require priyanshu/module-free-shipping-progress
-bin/magento module:enable Priyanshu_FreeShippingProgress
+composer require magekraft/module-free-shipping-progress
+bin/magento module:enable MageKraft_FreeShippingProgress
 bin/magento setup:upgrade
 bin/magento cache:flush
 ```
 
 ## Configuration
 
-**Stores → Configuration → Priyanshu → Free Shipping Progress**
+**Stores → Configuration → MageKraft → Free Shipping Progress**
 
 | Setting | Default | Description |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ bin/magento cache:flush
 ## Usage in custom code
 
 ```php
-use Priyanshu\FreeShippingProgress\Api\FreeShippingProgressInterface;
+use MageKraft\FreeShippingProgress\Api\FreeShippingProgressInterface;
 
 class Example
 {
@@ -93,11 +93,11 @@ class Example
 ```xml
 <referenceContainer name="content">
     <block class="Magento\Framework\View\Element\Template"
-           name="priyanshu.freeshipping.progress"
-           template="Priyanshu_FreeShippingProgress::progress.phtml">
+           name="magekraft.freeshipping.progress"
+           template="MageKraft_FreeShippingProgress::progress.phtml">
         <arguments>
             <argument name="view_model" xsi:type="object">
-                Priyanshu\FreeShippingProgress\ViewModel\ProgressBar
+                MageKraft\FreeShippingProgress\ViewModel\ProgressBar
             </argument>
         </arguments>
     </block>
@@ -111,7 +111,7 @@ Or insert the **"Free Shipping Progress Bar"** widget from the admin
 
 ```bash
 vendor/bin/phpunit --bootstrap vendor/autoload.php \
-    app/code/Priyanshu/FreeShippingProgress/Test/Unit/Model/CalculatorTest.php
+    app/code/MageKraft/FreeShippingProgress/Test/Unit/Model/CalculatorTest.php
 ```
 
 ## Roadmap
@@ -122,4 +122,4 @@ vendor/bin/phpunit --bootstrap vendor/autoload.php \
 
 ## License
 
-[MIT](LICENSE) © Priyanshu Kumar
+[MIT](LICENSE) © MageKraft

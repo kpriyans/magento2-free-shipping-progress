@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Priyanshu\FreeShippingProgress\Api\Data;
+namespace MageKraft\FreeShippingProgress\Api\Data;
 
 /**
  * Immutable result of a free-shipping progress calculation.

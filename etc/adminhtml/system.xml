@@ -2,14 +2,14 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
     <system>
-        <tab id="priyanshu" translate="label" sortOrder="900">
-            <label>Priyanshu</label>
+        <tab id="magekraft" translate="label" sortOrder="900">
+            <label>MageKraft</label>
         </tab>
-        <section id="priyanshu_freeshippingprogress" translate="label" type="text"
+        <section id="magekraft_freeshippingprogress" translate="label" type="text"
                  sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
             <label>Free Shipping Progress</label>
-            <tab>priyanshu</tab>
-            <resource>Priyanshu_FreeShippingProgress::config</resource>
+            <tab>magekraft</tab>
+            <resource>MageKraft_FreeShippingProgress::config</resource>
             <group id="general" translate="label" type="text" sortOrder="10"
                    showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>General</label>

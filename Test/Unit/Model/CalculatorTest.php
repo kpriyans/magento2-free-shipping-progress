@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace Priyanshu\FreeShippingProgress\Test\Unit\Model;
+namespace MageKraft\FreeShippingProgress\Test\Unit\Model;
 
 use PHPUnit\Framework\TestCase;
-use Priyanshu\FreeShippingProgress\Model\Calculator;
+use MageKraft\FreeShippingProgress\Model\Calculator;
 
 class CalculatorTest extends TestCase
 {

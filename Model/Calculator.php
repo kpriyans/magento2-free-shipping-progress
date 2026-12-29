@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Priyanshu\FreeShippingProgress\Model;
+namespace MageKraft\FreeShippingProgress\Model;
 
 /**
  * Pure calculation logic, kept framework-independent so it is easy to unit test.

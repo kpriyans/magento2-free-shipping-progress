@@ -1,8 +1,8 @@
 <?php
 /**
- * Priyanshu_FreeShippingProgress
+ * MageKraft_FreeShippingProgress
  *
- * @author Priyanshu Kumar
+ * @author MageKraft
  * @license MIT
  */
 declare(strict_types=1);
@@ -11,6 +11,6 @@ use Magento\Framework\Component\ComponentRegistrar;
 
 ComponentRegistrar::register(
     ComponentRegistrar::MODULE,
-    'Priyanshu_FreeShippingProgress',
+    'MageKraft_FreeShippingProgress',
     __DIR__
 );

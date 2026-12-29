@@ -2,17 +2,17 @@
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <head>
-        <css src="Priyanshu_FreeShippingProgress::css/progress.css"/>
+        <css src="MageKraft_FreeShippingProgress::css/progress.css"/>
     </head>
     <body>
         <referenceContainer name="content">
             <block class="Magento\Framework\View\Element\Template"
-                   name="priyanshu.freeshipping.progress"
-                   template="Priyanshu_FreeShippingProgress::progress.phtml"
+                   name="magekraft.freeshipping.progress"
+                   template="MageKraft_FreeShippingProgress::progress.phtml"
                    before="-">
                 <arguments>
                     <argument name="view_model" xsi:type="object">
-                        Priyanshu\FreeShippingProgress\ViewModel\ProgressBar
+                        MageKraft\FreeShippingProgress\ViewModel\ProgressBar
                     </argument>
                 </arguments>
             </block>

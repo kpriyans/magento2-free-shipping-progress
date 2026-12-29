@@ -1,0 +1,61 @@
+name: Extract uploaded zip
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/extract-zip.yml'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract zip and replace repository contents
+        run: |
+          set -euo pipefail
+          ZIP="$(ls -1 ./*.zip | head -n 1)"
+          test -n "$ZIP"
+          echo "Extracting $ZIP"
+          rm -rf /tmp/extracted && mkdir -p /tmp/extracted
+          unzip -q "$ZIP" -d /tmp/extracted
+          SRC=/tmp/extracted
+          if [ ! -f "$SRC/composer.json" ] && [ ! -f "$SRC/registration.php" ]; then
+            INNER="$(find "$SRC" -mindepth 1 -maxdepth 1 -type d ! -name __MACOSX | head -n 1)"
+            if [ -n "$INNER" ] && { [ -f "$INNER/composer.json" ] || [ -f "$INNER/registration.php" ]; }; then
+              SRC="$INNER"
+            fi
+          fi
+          rm -rf "$SRC/.git" "$SRC/__MACOSX"
+          find "$SRC" -name .DS_Store -delete
+          echo "Extracted contents from $SRC:"
+          find "$SRC" -maxdepth 2 -print | sort
+          if grep -R -q 'MageKraft_' "$SRC/registration.php" "$SRC/etc" 2>/dev/null || grep -qi 'magekraft' "$SRC/composer.json" 2>/dev/null; then
+            echo "Verified MageKraft vendor:"
+            grep -R -i 'magekraft' "$SRC/composer.json" "$SRC/registration.php" "$SRC/etc/module.xml" 2>/dev/null || true
+          else
+            echo "::error::MageKraft vendor not found in extracted module"
+            grep -R -i 'magekraft' "$SRC" | head -n 50 || true
+            exit 1
+          fi
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$SRC"/. ./
+          find . -type f -name '*.zip' ! -path './.git/*' -print -delete
+          rm -rf .github/workflows
+          rmdir .github 2>/dev/null || true
+          echo "Final tree:"
+          find . -path ./.git -prune -o -print | sort
+          test -z "$(find . -type f -name '*.zip' ! -path './.git/*' -print)"
+          test ! -e .github/workflows
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "Update module to MageKraft vendor from uploaded zip"
+          git push origin HEAD:main
